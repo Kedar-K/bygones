@@ -334,17 +334,22 @@
       : `<span class="bd-tb-note live">${tour.stage < 4 ? 'Keep scrolling' : 'Done · tap the phone to try it'}</span><button type="button" data-tour="take">Take over</button>`;
   }
 
-  async function press(sel, n) {
+  // The animation for step n only continues while the scroll still asks for
+  // step n. Scroll on (or back) and it's dropped, so the demo never lags.
+  const onScreen = () => { const r = scroller.getBoundingClientRect(); return r.top <= 2 && r.bottom >= innerHeight - 2; };
+  const live = n => { if (tour.manual || tour.target !== n || !onScreen()) throw 0; };
+  const pause = async (ms, n) => { await wait(ms); live(n); };
+  async function press(sel, n, quick) {
+    live(n);
     const el = $(sel, screen);
-    if (!el || tour.manual) throw 0;
+    if (!el) throw 0;
     showCallout(el, n);
     const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
     root.classList.add('pointing');
     pointer.style.transform = `translate(${r.left - s.left + r.width / 2}px, ${r.top - s.top + r.height / 2}px)`;
-    await wait(600);
-    if (tour.manual) throw 0;
+    await pause(quick ? 260 : 600, n);
     pointer.classList.add('down');
-    await wait(130);
+    await pause(110, n);
     pointer.classList.remove('down');
     el.click();
   }
@@ -364,18 +369,19 @@
   async function stepForward(n) {
     if (n === 1) {
       await press('[data-a="scan"]', 1);
-      await until(() => S.screen === 'home' || tour.manual);
-      if (tour.manual) throw 0;
+      await until(() => S.screen === 'home' || tour.manual || tour.target !== 1);
+      live(1);
       showCallout($('.bd-hero-n', screen), 1);
     }
     if (n === 2) { await press('[data-a="review"]', 2); showCallout($('.bd-card.d0 .bd-reason', screen), 2); }
     if (n === 3) {
-      while (S.idx < inGroup('expired').length) { await press('[data-a="clear"]', 3); await wait(260); }
+      let first = true;
+      while (S.idx < inGroup('expired').length) { await press('[data-a="clear"]', 3, !first); first = false; await pause(240, 3); }
       showCallout($('.bd-delbar', screen), 3);
     }
     if (n === 4) {
       await press('[data-a="delete"]', 4);
-      await wait(450);
+      await pause(450, 4);
       await press('[data-a="alert-yes"]', 4);
       showCallout($('.bd-note', screen), 4);
     }
@@ -386,13 +392,17 @@
   async function drive() {
     if (tour.busy || tour.manual) return;
     tour.busy = true; updateBar();
-    try {
-      while (!tour.manual && tour.stage !== tour.target) {
-        const next = tour.target;
-        if (next === tour.stage + 1 && !reduceMotion) await stepForward(next);
-        else setStage(next);
-      }
-    } catch (_) { /* visitor took over */ }
+    while (!tour.manual && tour.stage !== tour.target) {
+      const next = tour.target;
+      if (next === tour.stage + 1 && !reduceMotion && onScreen()) {
+        try { await stepForward(next); }
+        catch (_) {
+          if (tour.manual) break;
+          // Scrolled on mid-animation: finish this step at once, then go on.
+          setStage(tour.target > next ? next : tour.target);
+        }
+      } else setStage(next);
+    }
     tour.busy = false;
     root.classList.remove('pointing');
     updateBar();
