@@ -66,7 +66,7 @@
     return `<div class="bd-scr bd-start">${badge()}
       <div class="bd-fan"><i class="bd-glow"></i>${fan.map((it, i) =>
         `<div style="position:absolute;inset:0;transform:translateX(${(i - 2) * 40}px) rotate(${rot[i]}deg);transform-origin:50% 120%">${thumb(it).replace('class="bd-th"', 'class="bd-th" style="margin-left:-54px"')}</div>`).join('')}</div>
-      <h3 class="bd-serif">${ITEMS.length} screenshots, ready to read.</h3>
+      <h3 class="bd-disp">${ITEMS.length} screenshots, ready to read.</h3>
       <p>Bygones reads each one on this iPhone and finds the ones you'll never need again.</p>
       <button class="bd-primary" data-a="scan">Read these ${ITEMS.length}</button></div>`;
   }
@@ -77,7 +77,7 @@
     return `<div class="bd-scr bd-scan">${badge()}
       <div class="bd-scanstage"><i class="bd-glow"></i><div class="bd-ghost l"></div><div class="bd-ghost r"></div><div class="bd-cur"><div class="bd-curin"></div><i class="bd-sweep"></i></div></div>
       <div class="bd-reason-slot" style="height:22px"></div>
-      <h3 class="bd-serif">AI is reading…</h3><p class="bd-sub">0 of ${ITEMS.length} screenshots, on this iPhone</p>
+      <h3 class="bd-disp">AI is reading…</h3><p class="bd-sub">0 of ${ITEMS.length} screenshots, on this iPhone</p>
       <div class="bd-counters">${['expired', 'clutter', 'keep', 'doSomething'].map(counter).join('')}</div>
       <p class="bd-foot">Feel free to put your phone down.</p></div>`;
   }
@@ -99,8 +99,9 @@
     return `<div class="bd-scr bd-home"><div class="bd-scroll">
       <div class="bd-row">${badge()}<button class="bd-round" data-a="settings" aria-label="Settings">${ic('<circle cx="10" cy="10" r="2.6"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4"/>')}</button></div>
       <p class="bd-meta">${ITEMS.length} screenshots checked · just now</p>
-      ${n ? `<div class="bd-hero-n bd-serif">${n}</div><p class="bd-hero-l bd-serif">screenshot${n === 1 ? '' : 's'} you'll never need again.</p>`
-          : `<div class="bd-allclear bd-serif">All clear.</div><p class="bd-hero-l bd-serif">Nothing to let go of right now. We'll keep an eye out.</p>`}
+      ${n ? `<div class="bd-herorow"><div class="bd-herofan" aria-hidden="true">${clearable().slice(0, 3).reverse().map((it, i, a) => thumb(it).replace('class="bd-th"', `class="bd-th" style="transform:rotate(${(i - (a.length - 1) / 2) * 11}deg)"`)).join('')}</div>
+          <div class="bd-hero-n bd-disp">${n}</div><p class="bd-hero-l bd-disp">screenshot${n === 1 ? '' : 's'} you'll never need again.</p></div>`
+          : `<div class="bd-allclear bd-disp">All clear.</div><p class="bd-hero-l bd-disp">Nothing to let go of right now. We'll keep an eye out.</p>`}
       <div class="bd-chips">${n ? `<span class="bd-chip acc">${size(kb)} to free up</span>` : ''}<span class="bd-chip">${inGroup('keep').length} kept safe</span></div>
       ${groupCard('expired')}${groupCard('clutter')}
       <div class="bd-small">${smallCard('keep', 'always kept')}${smallCard('doSomething', 'for Calendar')}</div>
@@ -111,9 +112,9 @@
     const items = inGroup(S.group), total = items.length, m = markedHere();
     const left = items.slice(S.idx, S.idx + 3);
     const body = left.length
-      ? `<div class="bd-stack">${left.map((it, d) => `<div class="bd-card d${d}" data-id="${it.id}" style="z-index:${3 - d}">${thumb(it)}<h4>${it.title}</h4>${reason(it.detail)}${d === 0 ? '<span class="bd-verdict"></span>' : ''}</div>`).reverse().join('')}</div>`
+      ? `<div class="bd-stack">${left.map((it, d) => `<div class="bd-card d${d}" data-id="${it.id}" data-g="${it.g}" style="z-index:${3 - d}"><span class="bd-tag">${ic(GROUP[it.g].icon)}${it.cap}</span>${thumb(it)}<h4>${it.title}</h4>${reason(it.detail)}${d === 0 ? '<span class="bd-verdict"></span>' : ''}</div>`).reverse().join('')}</div>`
       : `<div class="bd-finished">${m.length ? ic('<path d="M3 11l2-6h10l2 6v4H3z"/><path d="M3 11h4l1 2h4l1-2h4"/>') : ic('<circle cx="10" cy="10" r="7"/><path d="M7 10l2 2 4-4"/>')}
-          <h3 class="bd-serif">${m.length ? 'Ready when you are.' : 'All reviewed.'}</h3><p>${m.length ? 'Tap Delete to clear what you marked.' : 'Nothing marked in this group.'}</p></div>`;
+          <h3 class="bd-disp">${m.length ? 'Ready when you are.' : 'All reviewed.'}</h3><p>${m.length ? 'Tap Delete to clear what you marked.' : 'Nothing marked in this group.'}</p></div>`;
     const done = !left.length;
     return `<div class="bd-scr bd-review">
       <div class="bd-nav"><button class="bd-round" data-a="home" aria-label="Back">${ic('<path d="M12.5 4.5L7 10l5.5 5.5"/>')}</button>
@@ -135,9 +136,9 @@
   function viewDone() {
     const { n, kb } = S.cleared;
     return `<div class="bd-scr bd-done"><div class="bd-donevis"><i class="bd-glow"></i><i class="bd-ring"></i>
-      <div class="bd-share"><div class="t"><span class="bd-serif">Bygones</span><small>DEC 2026</small></div><div class="n bd-serif">${n}</div>
-      <div class="l bd-serif">screenshots I'll never need again, gone.</div><hr><div class="f">${size(kb)} · back on my iPhone</div><div class="p"><i class="bd-seal" style="width:6px;height:6px"></i>Cleaned privately on iPhone</div></div></div>
-      <h3 class="bd-serif">All clear.</h3><p>${n} screenshot${n === 1 ? '' : 's'} gone, ${size(kb)} back. Your receipts and recipes are right where you left them.</p>
+      <div class="bd-share"><div class="t"><span class="bd-disp">Bygones</span><small>DEC 2026</small></div><div class="n bd-disp">${n}</div>
+      <div class="l bd-disp">screenshots I'll never need again, gone.</div><hr><div class="f">${size(kb)} · back on my iPhone</div><div class="p"><i class="bd-seal" style="width:6px;height:6px"></i>Cleaned privately on iPhone</div></div></div>
+      <h3 class="bd-disp">All clear.</h3><p>${n} screenshot${n === 1 ? '' : 's'} gone, ${size(kb)} back. Your receipts and recipes are right where you left them.</p>
       <button class="bd-primary" data-a="share">Share to Stories</button><button class="bd-glassbtn" data-a="home">Done</button>
       <p class="bd-note">Changed your mind? Recently Deleted keeps them for 30 days.</p></div>`;
   }
