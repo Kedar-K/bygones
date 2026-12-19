@@ -26,19 +26,19 @@
   };
   // g: expired · clutter · keep · doSomething   kb: file size
   const ITEMS = [
-    { id: 'c1', g: 'expired', a: 'code', args: ['Northbank', '482 913'], title: 'Login code', detail: 'from 3 Mar · expired', cap: 'Code · 3 Mar', kb: 410 },
-    { id: 'b1', g: 'expired', a: 'pass', title: 'Flight SFO → SEA', detail: '2 Aug · already flown', cap: 'Flown', kb: 1240 },
-    { id: 'p1', g: 'expired', a: 'promo', title: 'Maison Lume promo', detail: 'ended 3 Mar', cap: 'Promo · ended', kb: 880 },
-    { id: 't1', g: 'expired', a: 'tix', title: 'Neon Harbor ticket', detail: '12 Aug · over', cap: 'Ticket · over', kb: 960 },
-    { id: 'd1', g: 'expired', a: 'del', title: 'Parcel tracking', detail: 'from 18 Sep · arrived', cap: 'Delivery', kb: 640 },
-    { id: 'c2', g: 'expired', a: 'code', args: ['Kite Pay', '207 554'], title: 'Login code', detail: 'from 21 Oct · expired', cap: 'Code · 21 Oct', kb: 390 },
-    { id: 'm1', g: 'clutter', a: 'map', title: 'Map screenshot', detail: 'saved twice · this is the double', cap: 'Double', kb: 1820 },
-    { id: 'z1', g: 'clutter', a: 'blur', title: 'Blurry screenshot', detail: 'too blurry to read', cap: 'Blurry', kb: 720 },
-    { id: 'l1', g: 'clutter', a: 'lock', title: 'Accidental screenshot', detail: 'lock screen, taken by accident', cap: 'Accidental', kb: 1340 },
-    { id: 'r1', g: 'keep', a: 'rc', title: 'Receipt', detail: '4 Oct · kept', cap: 'Receipt', kb: 560 },
-    { id: 'f1', g: 'keep', a: 'dish', title: 'Recipe', detail: '12 Sep · kept', cap: 'Recipe', kb: 1100 },
-    { id: 'a1', g: 'keep', a: 'addr', title: 'Address', detail: '28 Aug · kept', cap: 'Address', kb: 430 },
-    { id: 'e1', g: 'doSomething', a: 'appt', title: 'Dentist appointment', detail: '14 Jan · add to Calendar', cap: 'Event', kb: 520 },
+    { id: 'c1', v: 'Expired', g: 'expired', a: 'code', args: ['Northbank', '482 913'], title: 'Login code', detail: 'from 3 Mar · expired', cap: 'Code · 3 Mar', kb: 410 },
+    { id: 'b1', v: 'Flown', g: 'expired', a: 'pass', title: 'Flight SFO → SEA', detail: '2 Aug · already flown', cap: 'Flown', kb: 1240 },
+    { id: 'p1', v: 'Ended', g: 'expired', a: 'promo', title: 'Maison Lume promo', detail: 'ended 3 Mar', cap: 'Promo · ended', kb: 880 },
+    { id: 't1', v: 'Over', g: 'expired', a: 'tix', title: 'Neon Harbor ticket', detail: '12 Aug · over', cap: 'Ticket · over', kb: 960 },
+    { id: 'd1', v: 'Arrived', g: 'expired', a: 'del', title: 'Parcel tracking', detail: 'from 18 Sep · arrived', cap: 'Delivery', kb: 640 },
+    { id: 'c2', v: 'Expired', g: 'expired', a: 'code', args: ['Kite Pay', '207 554'], title: 'Login code', detail: 'from 21 Oct · expired', cap: 'Code · 21 Oct', kb: 390 },
+    { id: 'm1', v: 'Double', g: 'clutter', a: 'map', title: 'Map screenshot', detail: 'saved twice · this is the double', cap: 'Double', kb: 1820 },
+    { id: 'z1', v: 'Blurry', g: 'clutter', a: 'blur', title: 'Blurry screenshot', detail: 'too blurry to read', cap: 'Blurry', kb: 720 },
+    { id: 'l1', v: 'Accidental', g: 'clutter', a: 'lock', title: 'Accidental screenshot', detail: 'lock screen, taken by accident', cap: 'Accidental', kb: 1340 },
+    { id: 'r1', v: 'Keep', g: 'keep', a: 'rc', title: 'Receipt', detail: '4 Oct · kept', cap: 'Receipt', kb: 560 },
+    { id: 'f1', v: 'Keep', g: 'keep', a: 'dish', title: 'Recipe', detail: '12 Sep · kept', cap: 'Recipe', kb: 1100 },
+    { id: 'a1', v: 'Keep', g: 'keep', a: 'addr', title: 'Address', detail: '28 Aug · kept', cap: 'Address', kb: 430 },
+    { id: 'e1', v: 'Calendar', g: 'doSomething', a: 'appt', title: 'Dentist appointment', detail: '14 Jan · add to Calendar', cap: 'Event', kb: 520 },
   ];
   const GROUP = {
     expired: { title: 'Expired', sub: 'Codes, flown flights, ended promos', icon: '<circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/>' },
@@ -62,11 +62,11 @@
   // ---------- Screens --------------------------------------------------------
   function viewStart() {
     const fan = [ITEMS[1], ITEMS[9], ITEMS[0], ITEMS[3], ITEMS[10]];
-    const rot = [-14, -7, 0, 7, 14];
+    const rot = [-11, -5.5, 0, 5.5, 11];
     return `<div class="bd-scr bd-start">${badge()}
       <div class="bd-fan"><i class="bd-glow"></i>${fan.map((it, i) =>
-        `<div style="position:absolute;inset:0;transform:translateX(${(i - 2) * 40}px) rotate(${rot[i]}deg);transform-origin:50% 120%">${thumb(it).replace('class="bd-th"', 'class="bd-th" style="margin-left:-54px"')}</div>`).join('')}</div>
-      <h3 class="bd-disp">${ITEMS.length} screenshots, ready to read.</h3>
+        `<div style="position:absolute;inset:0;transform:translateX(${(i - 2) * 29}px) rotate(${rot[i]}deg);transform-origin:50% 120%">${thumb(it).replace('class="bd-th"', 'class="bd-th" style="margin-left:-56px"')}</div>`).join('')}</div>
+      <h3 class="bd-disp">${ITEMS.length} sample screenshots, ready to read.</h3>
       <p>Bygones reads each one on this iPhone and finds the ones you'll never need again.</p>
       <button class="bd-primary" data-a="scan">Read these ${ITEMS.length}</button></div>`;
   }
@@ -98,7 +98,7 @@
     const n = clearable().length, kb = clearable().reduce((s, i) => s + i.kb, 0);
     return `<div class="bd-scr bd-home"><div class="bd-scroll">
       <div class="bd-row">${badge()}<button class="bd-round" data-a="settings" aria-label="Settings">${ic('<circle cx="10" cy="10" r="2.6"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4"/>')}</button></div>
-      <p class="bd-meta">${ITEMS.length} screenshots checked · just now</p>
+      <p class="bd-meta">${ITEMS.length} sample screenshots checked · just now</p>
       ${n ? `<div class="bd-herorow"><div class="bd-herofan" aria-hidden="true">${clearable().slice(0, 3).reverse().map((it, i, a) => thumb(it).replace('class="bd-th"', `class="bd-th" style="transform:rotate(${(i - (a.length - 1) / 2) * 11}deg)"`)).join('')}</div>
           <div class="bd-hero-n bd-disp">${n}</div><p class="bd-hero-l bd-disp">screenshot${n === 1 ? '' : 's'} you'll never need again.</p></div>`
           : `<div class="bd-allclear bd-disp">All clear.</div><p class="bd-hero-l bd-disp">Nothing to let go of right now. We'll keep an eye out.</p>`}
@@ -112,7 +112,7 @@
     const items = inGroup(S.group), total = items.length, m = markedHere();
     const left = items.slice(S.idx, S.idx + 3);
     const body = left.length
-      ? `<div class="bd-stack">${left.map((it, d) => `<div class="bd-card d${d}" data-id="${it.id}" data-g="${it.g}" style="z-index:${3 - d}"><span class="bd-tag">${ic(GROUP[it.g].icon)}${it.cap}</span>${thumb(it)}<h4>${it.title}</h4>${reason(it.detail)}${d === 0 ? '<span class="bd-verdict"></span>' : ''}</div>`).reverse().join('')}</div>`
+      ? `<div class="bd-stack">${left.map((it, d) => `<div class="bd-card d${d}" data-id="${it.id}" data-g="${it.g}" style="z-index:${3 - d}"><span class="bd-tag">${ic(GROUP[it.g].icon)}${it.v}</span>${thumb(it)}<h4>${it.title}</h4>${reason(it.detail)}${d === 0 ? '<span class="bd-verdict"></span>' : ''}</div>`).reverse().join('')}</div>`
       : `<div class="bd-finished">${m.length ? ic('<path d="M3 11l2-6h10l2 6v4H3z"/><path d="M3 11h4l1 2h4l1-2h4"/>') : ic('<circle cx="10" cy="10" r="7"/><path d="M7 10l2 2 4-4"/>')}
           <h3 class="bd-disp">${m.length ? 'Ready when you are.' : 'All reviewed.'}</h3><p>${m.length ? 'Tap Delete to clear what you marked.' : 'Nothing marked in this group.'}</p></div>`;
     const done = !left.length;
@@ -123,7 +123,8 @@
       <div class="bd-actions"><button class="bd-clear${done ? ' gone' : ''}" data-a="clear">${ic('<path d="M5 5l10 10M15 5L5 15"/>')}Clear</button>
         <button class="bd-undo" data-a="undo" aria-label="Undo" ${S.hist.length ? '' : 'disabled'}>${ic('<path d="M7 5L3.5 8.5 7 12"/><path d="M4 8.5h7.5a4.5 4.5 0 0 1 0 9H9"/>')}</button>
         <button class="bd-keep${done ? ' gone' : ''}" data-a="keep">${ic('<path d="M4.5 10.5l3.5 3.5 7.5-8"/>')}Keep</button></div>
-      <div class="bd-glassbar bd-delbar"><div><b>${m.length ? `${m.length} marked · ${size(m.reduce((s, i) => s + i.kb, 0))}` : 'Nothing marked yet'}</b><small>Restorable for 30 days</small></div>
+      ${!m.length && !done ? '<p class="bd-hint">Swipe left to clear, right to keep</p>' : ''}
+      <div class="bd-glassbar bd-delbar${m.length ? (S.lastMarked === 0 ? ' enter' : m.length > S.lastMarked ? ' bump' : '') : ' off'}"><div><b>${m.length ? `${m.length} marked · ${size(m.reduce((s, i) => s + i.kb, 0))}` : 'Nothing marked yet'}</b><small>Restorable for 30 days</small></div>
         <button class="bd-pill" data-a="delete" ${m.length ? '' : 'disabled'}>Delete ${m.length}</button></div></div>`;
   }
   function viewKept() {
@@ -151,6 +152,7 @@
       <p>${n === 1 ? 'This photo' : 'These photos'} will be moved to Recently Deleted.</p><div><button data-a="alert-no">Don’t Allow</button><button data-a="alert-yes">Delete</button></div></div></div>` : '';
     screen.innerHTML = status + VIEWS[S.screen]() + alert + '<div class="bd-toast" role="status"></div>';
     renderSteps();
+    S.lastMarked = S.screen === 'review' ? markedHere().length : 0;
   }
 
   let toastT;
@@ -173,17 +175,29 @@
         return;
       }
       S.scanI++; counts[it.g]++;
-      $('.bd-curin').innerHTML = thumb(it);
+      $('.bd-curin').innerHTML = thumb(it) + `<span class="bd-readtag" data-g="${it.g}">${ic(GROUP[it.g].icon)}${it.v}</span>`;
+      $('.bd-cur').dataset.g = it.g;
       $('.bd-reason-slot').innerHTML = reason(`${it.title} · ${it.detail}`).replace('bd-reason', 'bd-reason" style="justify-content:center');
       $('.bd-scan .bd-sub').textContent = `${S.scanI} of ${ITEMS.length} screenshots, on this iPhone`;
       const c = $(`[data-c="${it.g}"]`);
       c.querySelector('b').textContent = counts[it.g];
       c.querySelector('i').style.width = Math.min(100, counts[it.g] / S.scanI * 200) + '%';
-      scanTimer = setTimeout(tick, reduceMotion ? 0 : 210);
+      scanTimer = setTimeout(tick, reduceMotion ? 0 : 290);
     };
     tick();
   }
   let flying = false;
+  function specks(card) {
+    const sr = screen.getBoundingClientRect(), r = card.getBoundingClientRect(), k = sr.width / 360;
+    const cx = (r.left - sr.left) / k, cy = (r.top - sr.top) / k, w = r.width / k, h = r.height / k;
+    let html = '';
+    for (let i = 0; i < 22; i++) {
+      const a = (i * 137.5) % 360 * Math.PI / 180, d = 60 + (i * 53) % 110;
+      html += `<i class="bd-speck" data-g="${card.dataset.g}" style="--s:${4 + i % 4 * 2}px;--x:${12 + cx + w * (0.15 + (i * 0.37) % 0.7)}px;--y:${12 + cy + h * (0.15 + (i * 0.53) % 0.7)}px;--dx:${Math.cos(a) * d - 40}px;--dy:${Math.sin(a) * d - 30}px;--r:${i * 47}deg"></i>`;
+    }
+    phone.insertAdjacentHTML('beforeend', html);
+    setTimeout(() => $$('.bd-speck', phone).forEach(e => e.remove()), 800);
+  }
   function decide(cleared) {
     const items = inGroup(S.group), it = items[S.idx];
     if (!it || flying) return;
@@ -192,12 +206,15 @@
       flying = false;
       cleared ? S.marked.add(it.id) : S.marked.delete(it.id);
       S.hist.push({ id: it.id, cleared }); S.idx++; render();
+      const t = $('.bd-navt small'); if (t) t.classList.add('tick');
+      if (navigator.vibrate && tour.manual) try { navigator.vibrate(cleared ? 12 : 6); } catch (_) {}
     };
     if (card && !reduceMotion) {
       flying = true;
       card.classList.remove('drag'); card.style.transform = '';
-      card.classList.add(cleared ? 'fly-l' : 'fly-r');
-      setTimeout(commit, 230);
+      if (cleared) { specks(card); card.classList.add('dissolve'); }
+      else card.classList.add('fly-r');
+      setTimeout(commit, cleared ? 330 : 230);
     } else commit();
   }
   function act(a, el) {
@@ -377,7 +394,7 @@
     if (n === 2) { await press('[data-a="review"]', 2); showCallout($('.bd-card.d0 .bd-reason', screen), 2); }
     if (n === 3) {
       let first = true;
-      while (S.idx < inGroup('expired').length) { await press('[data-a="clear"]', 3, !first); first = false; await pause(240, 3); }
+      while (S.idx < inGroup('expired').length) { await press('[data-a="clear"]', 3, !first); first = false; await pause(380, 3); }
       showCallout($('.bd-delbar', screen), 3);
     }
     if (n === 4) {
