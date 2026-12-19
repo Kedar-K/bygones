@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,6 +11,8 @@
 <meta property="og:image" content="https://kedar-k.github.io/bygones/assets/og.jpg">
 <meta property="og:url" content="https://kedar-k.github.io/bygones/">
 <meta name="twitter:card" content="summary_large_image">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("bygones-theme")||"light"}catch(e){}</script>
+<link rel="stylesheet" href="demo.css">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,10 +21,10 @@
   --mist:#EEEFF6; --paper:#FFFFFF; --ink:#15162B; --ink2:#5C5F78; --iris:#545A9A; --iris-soft:#A6ABE6; --gone:#B9BBCB;
   --line:rgba(21,22,43,.08); --glow:rgba(84,90,154,.18);
 }
-@media(prefers-color-scheme:dark){:root{
+html[data-theme="dark"]{
   --mist:#0E0F1C; --paper:#1A1B2E; --ink:#F1F1F8; --ink2:#A3A5BD; --iris:#A6ABE6; --iris-soft:#545A9A; --gone:#4A4C66;
   --line:rgba(241,241,248,.09); --glow:rgba(166,171,230,.16);
-}}
+}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--mist);color:var(--ink);font:17px/1.6 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -178,6 +180,7 @@ footer a{color:var(--ink2)}
 <nav>
   <a class="brand" href="./"><img src="assets/icon-256.png" alt="" width="34" height="34">Bygones</a>
   <div class="nav-r">
+    <a class="hide-s" href="#demo">Try it</a>
     <a class="hide-s" href="#privacy">Privacy</a>
     <a class="hide-s" href="#pricing">Pricing</a>
     <a class="hide-s" href="support/">Support</a>
@@ -230,6 +233,33 @@ footer a{color:var(--ink2)}
   </div>
 </header>
 
+<section id="demo" class="demo-head">
+  <h2 class="big-h">See it clean, right here.</h2>
+  <p class="sub">Scroll to watch Bygones go through a sample library, or tap the phone and try it yourself. These are made-up screenshots; nothing on your device is touched.</p>
+</section>
+</div>
+
+<div class="demo-scroll">
+  <div id="bg-demo" class="bd">
+    <aside class="bd-guide" aria-label="Demo steps">
+      <ol class="bd-steps">
+        <li data-step="1"><button type="button"><i>1</i><b>Scan</b><span>Apple Intelligence reads each screenshot on the iPhone and sorts it. Nothing is uploaded.</span></button></li>
+        <li data-step="2"><button type="button"><i>2</i><b>Review</b><span>Bygones shows what it thinks you’re done with, and why. Nothing is deleted yet.</span></button></li>
+        <li data-step="3"><button type="button"><i>3</i><b>Clear or keep</b><span>Tap or swipe each card. Undo takes back the last one.</span></button></li>
+        <li data-step="4"><button type="button"><i>4</i><b>Delete</b><span>iOS asks you to confirm. Recently Deleted keeps them for 30 days.</span></button></li>
+      </ol>
+      <div class="bd-tourbar"></div>
+      <div class="bd-themes" role="group" aria-label="Color scheme"><button type="button" data-t="light" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Light</button><button type="button" data-t="dark" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z"/></svg>Dark</button></div>
+    </aside>
+    <div class="bd-stage">
+      <div class="bd-phonebox"><div class="bd-phone"><div class="bd-screen" tabindex="-1" aria-label="Bygones demo"></div></div></div>
+      <div class="bd-pointer" aria-hidden="true"></div>
+      <div class="bd-callout" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
 <section id="finds">
   <h2 class="big-h">It reads every screenshot and knows when it's over.</h2>
   <p class="sub">A login code, a boarding pass, a ticket, a receipt, a recipe. Bygones understands what each one is, reads the dates inside it, and tells you what's finished.</p>
@@ -299,10 +329,12 @@ footer a{color:var(--ink2)}
 <div class="wrap">
 <footer>
   <span>© 2026 Kedar Kodgire</span>
+  <span class="theme-switch" role="group" aria-label="Color scheme"><button type="button" data-t="light" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Light</button><button type="button" data-t="dark" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z"/></svg>Dark</button></span>
   <span><a href="privacy/">Privacy Policy</a> · <a href="support/">Support</a></span>
 </footer>
 </div>
 
+<script src="demo.js"></script>
 <script>
 function replay(){
   var p=document.getElementById('pile'), c=p.cloneNode(true);
