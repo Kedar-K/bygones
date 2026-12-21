@@ -3,8 +3,8 @@
 
 .demo-head{padding-top:24px;padding-bottom:0}
 .demo-scroll{position:relative;height:400vh}
-.bd{position:sticky;top:0;height:100vh;height:100svh;max-width:1400px;margin:0 auto;padding:24px clamp(20px,3.5vw,48px);
-  display:grid;grid-template-columns:minmax(0,400px) minmax(0,560px);justify-content:center;gap:clamp(48px,7vw,120px);align-items:center}
+.bd{position:sticky;top:0;height:100vh;height:100svh;max-width:1840px;margin:0 auto;padding:24px clamp(20px,4.5vw,96px);
+  display:grid;grid-template-columns:minmax(0,500px) minmax(0,640px);justify-content:center;gap:clamp(48px,8vw,180px);align-items:center}
 
 /* guide column */
 .bd-steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -12,8 +12,8 @@
 .bd-steps button:hover{background:var(--line)}
 .bd-steps button:focus-visible{outline:2px solid var(--iris);outline-offset:2px}
 .bd-steps i{grid-row:span 2;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);font:800 15px/1 ui-rounded,Nunito,system-ui,sans-serif;font-style:normal;transition:all .25s}
-.bd-steps b{font-weight:800;font-family:ui-rounded,Nunito,system-ui,sans-serif;color:var(--ink);font-size:17px;align-self:center}
-.bd-steps span{font-size:15px;line-height:1.45;display:none}
+.bd-steps b{font-weight:800;font-family:ui-rounded,Nunito,system-ui,sans-serif;color:var(--ink);font-size:clamp(17px,1.15vw,21px);align-self:center}
+.bd-steps span{font-size:clamp(15px,.95vw,17px);line-height:1.45;display:none}
 .bd-steps .on button{background:var(--paper);box-shadow:0 0 0 1px var(--line),0 14px 30px -22px rgba(21,22,43,.4)}
 .bd-steps .on i{background:var(--grad,var(--iris));border-color:transparent;color:#fff}
 .bd-steps .on span,.bd-steps .past span{display:block}
