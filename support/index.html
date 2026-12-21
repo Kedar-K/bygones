@@ -1,10 +1,28 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600&display=swap" rel=stylesheet>
-<style>:root{--bg:#F4F2EE;--ink:#16171A;--ink2:#5E6168;--acc:#545A9A;--card:#fff}@media(prefers-color-scheme:dark){:root{--bg:#0C0D0F;--ink:#F3F1EC;--ink2:#A4A6AC;--acc:#A6ABE6;--card:#17181B}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,-apple-system,sans-serif}main{max-width:640px;margin:0 auto;padding:56px 20px 80px}
-h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:52px;line-height:1;margin:10px 0 24px}h1 em{color:var(--acc)}h2{font-size:18px;margin:32px 0 6px}
-.eb{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:2.4px;text-transform:uppercase;color:var(--acc)}p,li{color:var(--ink2)}a{color:var(--acc)}
-.card{background:var(--card);border-radius:20px;padding:6px 20px;margin-top:20px}.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(127,127,127,.15)}.row:last-child{border:0}.row b{color:var(--acc)}
-footer{margin-top:48px;font-size:14px;color:var(--ink2)}</style><title>Bygones Support</title></head><body><main><div class=eb>Support</div><h1>How can we <em>help?</em></h1>
+<!doctype html><html lang=en data-theme="light"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("bygones-theme")||"light"}catch(e){}</script>
+<link rel="icon" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@800;900&display=swap" rel=stylesheet>
+<style>
+:root{--bg:#F3F4F8;--ink:#0D0E16;--ink2:#5B5E72;--acc:#6A4BFF;--card:#fff;--line:rgba(13,14,22,.08);--glow:rgba(106,75,255,.2);
+--grad:linear-gradient(120deg,#7B4DFF,#4B6BFF 55%,#2FA8FF);--disp:ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif}
+html[data-theme="dark"]{--bg:#07070B;--ink:#F6F6FA;--ink2:#A3A5BD;--acc:#9C85FF;--card:#14141C;--line:rgba(246,246,250,.09);--glow:rgba(124,92,255,.26)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 520px at 50% -120px,var(--glow),transparent 70%),var(--bg);color:var(--ink);font:17px/1.65 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+nav{max-width:1400px;margin:0 auto;padding:22px clamp(20px,3.5vw,48px);display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:800 18px var(--disp)}
+.brand img{width:34px;height:34px;border-radius:9px}
+.pill{background:var(--grad);color:#fff!important;text-decoration:none;font-weight:600;font-size:14px;padding:9px 18px;border-radius:99px}
+main{max-width:720px;margin:0 auto;padding:40px 20px 80px}
+h1{font:900 clamp(44px,7vw,68px)/1.02 var(--disp);letter-spacing:-.035em;margin:8px 0 22px}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font:800 21px/1.25 var(--disp);letter-spacing:-.01em;margin:36px 0 6px}
+.eb{font:800 15px var(--disp);color:var(--acc)}
+p,li{color:var(--ink2)}a{color:var(--acc)}
+.card{background:var(--card);border-radius:24px;padding:6px 22px;margin-top:22px;box-shadow:0 0 0 1px var(--line),0 18px 40px -30px rgba(13,14,22,.45)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row b{color:var(--acc)}
+footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}footer a{color:var(--ink2)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+</style><title>Bygones Support</title></head><body><nav><a class="brand" href="../"><img src="../assets/icon-256.png" alt="" width="34" height="34">Bygones</a><a class="pill" href="https://apps.apple.com/app/id6822124817">Get the app</a></nav><main><div class=eb>Support</div><h1>How can we <em>help?</em></h1>
 <h2>Bygones says it needs Apple Intelligence</h2><p>Bygones reads screenshots privately with Apple Intelligence, which runs on iPhone 15 Pro and newer. Turn it on in Settings › Apple Intelligence &amp; Siri. If it's still downloading, give it a few minutes on Wi-Fi.</p>
 <h2>I deleted something by mistake</h2><p>Open Photos › Albums › Recently Deleted. Everything Bygones clears stays there for 30 days.</p>
 <h2>It only sees some of my screenshots</h2><p>You may have given limited access. Go to Settings › Apps › Bygones › Photos and choose Full Access.</p>
