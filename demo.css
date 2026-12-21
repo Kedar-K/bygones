@@ -3,8 +3,8 @@
 
 .demo-head{padding-top:24px;padding-bottom:0}
 .demo-scroll{position:relative;height:400vh}
-.bd{position:sticky;top:0;height:100vh;height:100svh;max-width:1120px;margin:0 auto;padding:24px 24px;
-  display:grid;grid-template-columns:minmax(0,340px) minmax(0,460px);justify-content:center;gap:72px;align-items:center}
+.bd{position:sticky;top:0;height:100vh;height:100svh;max-width:1400px;margin:0 auto;padding:24px clamp(20px,3.5vw,48px);
+  display:grid;grid-template-columns:minmax(0,400px) minmax(0,560px);justify-content:center;gap:clamp(48px,7vw,120px);align-items:center}
 
 /* guide column */
 .bd-steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
